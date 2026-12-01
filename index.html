@@ -175,21 +175,21 @@
                 <div class="mt-6 flex flex-wrap gap-4 text-xs theme-text-sub">
                     <div class="inline-flex items-center gap-2 bg-indigo-500/5 px-4 py-2 rounded-xl border border-indigo-500/20">
                         <i class="fa-solid fa-folder-open text-indigo-400"></i>
-                        <span>المعروض حالياً: <strong id="materialsCount" class="text-indigo-400 font-bold">0</strong> ملفات</span>
+                        <span>المعروض حالياً: <strong id="materialsCount" class="text-indigo-400 font-bold">0</strong> ملف</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Controls & Filters -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-8" dir="rtl">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 mb-4" dir="rtl">
             <div class="relative lg:col-span-2">
                 <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                <input type="text" id="searchInput" oninput="renderMaterials()" placeholder="ابحث باسم الماتريال أو الوصف..." class="w-full theme-input border rounded-xl pr-11 pl-4 py-3.5 text-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition">
+                <input type="text" id="searchInput" placeholder="ابحث باسم الماتريال أو الوصف..." class="w-full theme-input border rounded-xl pr-11 pl-4 py-3.5 text-sm placeholder-slate-400 focus:outline-none focus:border-indigo-500 transition">
             </div>
 
             <div>
-                <select id="gradeFilter" onchange="renderMaterials()" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
+                <select id="gradeFilter" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
                     <option value="ALL">جميع الصفوف</option>
                     <option value="Grade 10">Grade 10</option>
                     <option value="Grade 11">Grade 11</option>
@@ -198,7 +198,7 @@
             </div>
 
             <div>
-                <select id="semesterFilter" onchange="renderMaterials()" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
+                <select id="semesterFilter" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
                     <option value="ALL">جميع الترمات</option>
                     <option value="Semester 1">الترم الأول</option>
                     <option value="Semester 2">الترم الثاني</option>
@@ -206,7 +206,7 @@
             </div>
 
             <div>
-                <select id="subjectFilter" onchange="renderMaterials()" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
+                <select id="subjectFilter" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
                     <option value="ALL">جميع المواد</option>
                     <optgroup label="المواد العلمية والتكنولوجية">
                         <option value="Physics">Physics</option>
@@ -228,7 +228,7 @@
             </div>
 
             <div>
-                <select id="categoryFilter" onchange="renderMaterials()" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
+                <select id="categoryFilter" class="w-full theme-input border text-sm font-semibold rounded-xl px-4 py-3.5 focus:outline-none focus:border-indigo-500 transition cursor-pointer">
                     <option value="ALL">كل الأقسام</option>
                     <option value="LO">LO Guides</option>
                     <option value="Revision">مراجعات (Revision)</option>
@@ -236,6 +236,14 @@
                     <option value="Capstone">Capstone</option>
                 </select>
             </div>
+        </div>
+
+        <!-- Filter Action Bar -->
+        <div class="flex items-center justify-end gap-3 mb-6" dir="rtl">
+            <button onclick="applyFilters()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-6 py-3 rounded-xl transition flex items-center gap-2 shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid fa-filter"></i>
+                <span>تطبيق الفلتر</span>
+            </button>
         </div>
 
         <!-- Sorting & Quick Action Bar -->
@@ -272,6 +280,19 @@
             <i class="fa-solid fa-box-open text-5xl text-slate-500 mb-3"></i>
             <h3 class="text-lg font-bold theme-text-main">لم يتم العثور على أي نتائج</h3>
             <p class="text-xs theme-text-sub mt-1">جرب كلمات بحث مختلفة أو قم بإزالة الفلاتر</p>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div id="paginationContainer" class="flex items-center justify-center gap-4 mt-10 hidden" dir="rtl">
+            <button onclick="changePage(currentPage - 1)" id="prevPageBtn" class="px-5 py-2.5 theme-card border rounded-xl text-xs font-bold theme-text-main hover:border-indigo-500 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                السابق
+            </button>
+            <span id="pageIndicator" class="text-xs font-bold theme-text-sub">
+                صفحة 1 من 1
+            </span>
+            <button onclick="changePage(currentPage + 1)" id="nextPageBtn" class="px-5 py-2.5 theme-card border rounded-xl text-xs font-bold theme-text-main hover:border-indigo-500 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                التالي
+            </button>
         </div>
     </main>
 
@@ -395,7 +416,6 @@
             serverTimestamp 
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // إعدادات المشروع والقاعدة الجديدة
         const firebaseConfig = {
             apiKey: "AIzaSyBB_1os0VSbMbcLfKNlj5IhiuEKOByXEWo",
             authDomain: "stem-dk-material-hub.firebaseapp.com",
@@ -412,6 +432,17 @@
 
         let allMaterials = [];
         let showOnlyBookmarks = false;
+        
+        // Pagination & Applied Filters State
+        let currentPage = 1;
+        const itemsPerPage = 100;
+        let appliedFilters = {
+            search: "",
+            grade: "ALL",
+            semester: "ALL",
+            subject: "ALL",
+            category: "ALL"
+        };
 
         function getLikedPosts() {
             const saved = localStorage.getItem("stem_dk_liked_posts");
@@ -442,30 +473,39 @@
             });
         }
 
+        window.applyFilters = function() {
+            appliedFilters = {
+                search: document.getElementById("searchInput").value.trim().toLowerCase(),
+                grade: document.getElementById("gradeFilter").value,
+                semester: document.getElementById("semesterFilter").value,
+                subject: document.getElementById("subjectFilter").value,
+                category: document.getElementById("categoryFilter").value
+            };
+            currentPage = 1;
+            renderMaterials();
+            showToast("تم تطبيق الفلاتر بنجاح");
+        };
+
         window.renderMaterials = function() {
             const loader = document.getElementById("loadingSpinner");
             if (loader) loader.classList.add("hidden");
 
             const bookmarks = getBookmarks();
             const likedPosts = getLikedPosts();
-            const search = document.getElementById("searchInput").value.trim().toLowerCase();
-            const gradeFilter = document.getElementById("gradeFilter").value;
-            const semFilter = document.getElementById("semesterFilter").value;
-            const subjectFilter = document.getElementById("subjectFilter").value;
-            const catFilter = document.getElementById("categoryFilter").value;
             const sortBy = document.getElementById("sortByInput").value;
 
             const grid = document.getElementById("materialsGrid");
             const emptyState = document.getElementById("emptyState");
             const countElem = document.getElementById("materialsCount");
+            const paginationContainer = document.getElementById("paginationContainer");
 
             let filtered = allMaterials.filter(m => {
                 if (showOnlyBookmarks && !bookmarks.includes(m.id)) return false;
-                if (gradeFilter !== "ALL" && m.grade !== gradeFilter) return false;
-                if (semFilter !== "ALL" && m.semester !== semFilter) return false;
-                if (subjectFilter !== "ALL" && m.subject !== subjectFilter) return false;
-                if (catFilter !== "ALL" && m.category !== catFilter) return false;
-                if (search && !((m.title || "").toLowerCase().includes(search) || (m.desc || "").toLowerCase().includes(search))) return false;
+                if (appliedFilters.grade !== "ALL" && m.grade !== appliedFilters.grade) return false;
+                if (appliedFilters.semester !== "ALL" && m.semester !== appliedFilters.semester) return false;
+                if (appliedFilters.subject !== "ALL" && m.subject !== appliedFilters.subject) return false;
+                if (appliedFilters.category !== "ALL" && m.category !== appliedFilters.category) return false;
+                if (appliedFilters.search && !((m.title || "").toLowerCase().includes(appliedFilters.search) || (m.desc || "").toLowerCase().includes(appliedFilters.search))) return false;
                 return true;
             });
 
@@ -482,15 +522,32 @@
             if (filtered.length === 0) {
                 grid.innerHTML = "";
                 emptyState.classList.remove("hidden");
+                if (paginationContainer) paginationContainer.classList.add("hidden");
                 return;
             } else {
                 emptyState.classList.add("hidden");
             }
 
+            // Pagination calculation
+            const totalPages = Math.ceil(filtered.length / itemsPerPage);
+            if (currentPage > totalPages) currentPage = totalPages || 1;
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const paginatedItems = filtered.slice(startIndex, startIndex + itemsPerPage);
+
+            if (totalPages > 1) {
+                paginationContainer.classList.remove("hidden");
+                document.getElementById("pageIndicator").innerText = `صفحة ${currentPage} من ${totalPages}`;
+                document.getElementById("prevPageBtn").disabled = currentPage === 1;
+                document.getElementById("nextPageBtn").disabled = currentPage === totalPages;
+            } else {
+                paginationContainer.classList.add("hidden");
+            }
+
             const currentUser = localStorage.getItem('user') ? JSON.parse(localStorage.getItem('user')).name : null;
             const fragment = document.createDocumentFragment();
 
-            filtered.forEach(item => {
+            paginatedItems.forEach(item => {
                 const canDelete = currentUser && (currentUser === item.author || currentUser === "Hazem DK S'29");
                 const isBookmarked = bookmarks.includes(item.id);
                 const isLiked = likedPosts.includes(item.id);
@@ -555,6 +612,12 @@
 
             grid.innerHTML = "";
             grid.appendChild(fragment);
+        };
+
+        window.changePage = function(targetPage) {
+            currentPage = targetPage;
+            renderMaterials();
+            window.scrollTo({ top: 300, behavior: 'smooth' });
         };
 
         window.toggleUploadMethod = function() {
@@ -694,6 +757,16 @@
             document.getElementById("categoryFilter").value = "ALL";
             document.getElementById("sortByInput").value = "NEWEST";
             showOnlyBookmarks = false;
+
+            appliedFilters = {
+                search: "",
+                grade: "ALL",
+                semester: "ALL",
+                subject: "ALL",
+                category: "ALL"
+            };
+            currentPage = 1;
+
             const btn = document.getElementById("bookmarkFilterBtn");
             if(btn) btn.classList.remove("bg-amber-500/20", "border-amber-500");
             renderMaterials();
@@ -768,6 +841,7 @@
 
         window.toggleBookmarksView = function() {
             showOnlyBookmarks = !showOnlyBookmarks;
+            currentPage = 1;
             const btn = document.getElementById("bookmarkFilterBtn");
             if (showOnlyBookmarks) {
                 if(btn) btn.classList.add("bg-amber-500/20", "border-amber-500");
